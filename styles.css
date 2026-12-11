@@ -1,0 +1,1378 @@
+/* ==========================================================================
+   GLASSMORPHIC THEME  (styles.css)
+   Frosted translucent panels, backdrop blur, soft borders and glowing accents
+   floating over a deep blue gradient. Palette is taken from the team logo.
+   ========================================================================== */
+
+:root {
+    --bg-0: #0b1030;
+    --bg-1: #14235a;
+    --green: #7ee06a;      /* logo green */
+    --blue: #5b8cff;
+    --violet: #a855f7;
+    --amber: #ffd166;
+    --coral: #ff6b81;
+    --text: #f4f7ff;
+    --text-dim: rgba(244, 247, 255, 0.74);
+    --glass: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    --blur: 18px;
+    --radius: 20px;
+    --shadow: 0 8px 32px rgba(3, 8, 40, 0.45);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-0);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Removes the double-tap-to-zoom delay on tappable things */
+a,
+button,
+input,
+textarea {
+    touch-action: manipulation;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;  /* accounts for the mobile browser's collapsing address bar */
+    padding-bottom: 72px; /* keeps the last content visible above the fixed footer */
+    line-height: 1.55;
+}
+
+/* Fixed gradient backdrop with colored glows, so the glass has something to blur */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(650px circle at 12% 8%, rgba(126, 224, 106, 0.40), transparent 60%),
+        radial-gradient(750px circle at 88% 18%, rgba(91, 140, 255, 0.50), transparent 60%),
+        radial-gradient(800px circle at 55% 105%, rgba(168, 85, 247, 0.42), transparent 60%),
+        linear-gradient(160deg, var(--bg-0), var(--bg-1) 55%, #0b3a5c);
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+/* ---------- Shared glass surface ---------- */
+nav,
+.homepage,
+.about-card,
+.ds-card,
+.contact-sec,
+.site-footer {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Browsers without backdrop-filter get a more solid panel so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    nav,
+    .homepage,
+    .about-card,
+    .ds-card,
+    .contact-sec,
+    .site-footer {
+        background: rgba(20, 35, 90, 0.88);
+    }
+}
+
+/* ---------- Navigation ---------- */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    width: calc(100% - 24px);
+    max-width: 1200px;
+    margin: 12px auto;
+    padding: 10px 20px;
+    border-radius: 999px;
+}
+
+.nav-brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 7px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+nav a.active {
+    background: rgba(126, 224, 106, 0.28);
+    border-color: rgba(126, 224, 106, 0.7);
+    box-shadow: 0 0 16px rgba(126, 224, 106, 0.3);
+}
+
+/* ---------- Shared buttons (glass pills) ---------- */
+.controls button,
+.contact-sec button,
+.cta-btn {
+    padding: 9px 16px;
+    border: 1px solid rgba(126, 224, 106, 0.65);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(126, 224, 106, 0.40), rgba(126, 224, 106, 0.16));
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(3, 8, 40, 0.3);
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.controls button:hover,
+.contact-sec button:hover,
+.cta-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(126, 224, 106, 0.55), rgba(126, 224, 106, 0.26));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(3, 8, 40, 0.4);
+}
+
+.controls button:active,
+.contact-sec button:active,
+.cta-btn:active {
+    transform: translateY(0);
+}
+
+.controls button.secondary {
+    border-color: rgba(91, 140, 255, 0.75);
+    background: linear-gradient(180deg, rgba(91, 140, 255, 0.45), rgba(91, 140, 255, 0.18));
+}
+
+.controls button.secondary:hover {
+    background: linear-gradient(180deg, rgba(91, 140, 255, 0.62), rgba(91, 140, 255, 0.28));
+}
+
+.controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------- Home ---------- */
+.homepage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 980px;
+    margin: 56px auto 24px;
+    padding: 44px 48px;
+    border-radius: 28px;
+}
+
+.homepage img {
+    width: 240px;
+    height: 240px;
+    flex: none;
+    object-fit: contain; /* the logo is square, so it must not be stretched */
+    border-radius: 50%;  /* the logo file has a white square background; clip it to its circle */
+    box-shadow: 0 10px 30px rgba(3, 8, 40, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.25);
+}
+
+.homepage .text h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.homepage .text h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.homepage .text h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-dim);
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 22px;
+}
+
+/* ---------- About ---------- */
+.about-container {
+    max-width: 780px;
+    margin: 24px auto;
+    padding: 20px;
+}
+
+.about-container > h1 {
+    margin: 0.4em 0 0.15em;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+}
+
+.about-container > h2 {
+    margin: 0 0 0.6em;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.about-card {
+    margin-top: 20px;
+    padding: 22px 26px;
+    border-radius: var(--radius);
+}
+
+.about-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+}
+
+.about-card p {
+    margin: 0;
+}
+
+.about-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.about-card li {
+    margin: 4px 0;
+}
+
+/* ---------- Data Structures page ---------- */
+.datas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* lets cards shrink to the screen so inner scroll boxes work */
+    gap: 26px;
+    max-width: 1040px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.ds-card {
+    min-width: 0;
+    padding: 24px 26px;
+    border-radius: var(--radius);
+}
+
+.ds-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+}
+
+.ds-card > p {
+    margin: 0;
+    max-width: 75ch;
+    color: var(--text-dim);
+}
+
+.ds-card code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.28);
+    font-family: 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.controls {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls input {
+    flex: 1 1 180px;
+    max-width: 260px;
+    min-width: 0;
+    padding: 9px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--text);
+    font: inherit;
+}
+
+#tree-input,
+#graph-input {
+    flex-basis: 260px;
+    max-width: 340px;
+}
+
+.controls input::placeholder {
+    color: rgba(244, 247, 255, 0.55);
+}
+
+.controls input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(126, 224, 106, 0.25);
+}
+
+.controls input:disabled {
+    opacity: 0.5;
+}
+
+.status-message {
+    margin-top: 12px;
+    min-height: 1.4em;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+}
+
+/* Visualizer boxes (a recessed pane of glass) */
+.array-visualizer,
+.queue-visualizer,
+.stack-visualizer,
+.ll-visualizer,
+.tree-visualizer,
+.graph-visualizer {
+    margin-top: 16px;
+    border: 1px dashed rgba(255, 255, 255, 0.38);
+    border-radius: 16px;
+    background: rgba(6, 12, 45, 0.32);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.array-visualizer,
+.queue-visualizer,
+.ll-visualizer {
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.ll-visualizer {
+    gap: 12px;
+}
+
+.placeholder-text {
+    margin: auto;
+    color: rgba(244, 247, 255, 0.6);
+    font-style: italic;
+}
+
+/* Array */
+.array-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 54px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 209, 102, 0.7);
+    border-radius: 12px;
+    background: rgba(255, 209, 102, 0.22);
+    box-shadow: 0 4px 12px rgba(3, 8, 40, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.array-index {
+    width: 100%;
+    padding: 2px 0;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.array-value {
+    padding: 8px 10px;
+    font-weight: 700;
+}
+
+.array-cell.active {
+    transform: translateY(-6px);
+    border-color: rgba(255, 107, 129, 0.9);
+    background: rgba(255, 107, 129, 0.40);
+}
+
+.array-cell.sorted {
+    border-color: rgba(126, 224, 106, 0.9);
+    background: rgba(126, 224, 106, 0.32);
+}
+
+/* Array: sorting speed slider and algorithm indicator */
+.sort-options label {
+    font-weight: 600;
+}
+
+.speed-slider {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 280px;
+    min-width: 180px;
+}
+
+.speed-end {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.speed-label {
+    min-width: 5.5em;
+    font-size: 0.92rem;
+    color: var(--text-dim);
+}
+
+.controls.sort-options input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 100px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: grab;
+}
+
+.controls.sort-options input[type="range"]:active {
+    cursor: grabbing;
+}
+
+.sort-options input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(91, 140, 255, 0.55), rgba(126, 224, 106, 0.55));
+}
+
+.sort-options input[type="range"]::-moz-range-track {
+    height: 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(91, 140, 255, 0.55), rgba(126, 224, 106, 0.55));
+}
+
+.sort-options input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 2px 8px rgba(3, 8, 40, 0.5);
+}
+
+.sort-options input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 2px 8px rgba(3, 8, 40, 0.5);
+}
+
+.controls.sort-options input[type="range"]:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.sort-indicator {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--glass);
+}
+
+.sort-indicator-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.sort-indicator-name {
+    font-weight: 700;
+}
+
+.sort-indicator-state {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+}
+
+.sort-indicator.bubble {
+    border-color: rgba(255, 209, 102, 0.8);
+    background: rgba(255, 209, 102, 0.20);
+}
+
+.sort-indicator.quick {
+    border-color: rgba(91, 140, 255, 0.85);
+    background: rgba(91, 140, 255, 0.24);
+}
+
+.sort-indicator.running .sort-indicator-dot {
+    background: var(--coral);
+    animation: sort-pulse 0.9s ease-in-out infinite;
+}
+
+.sort-indicator.done .sort-indicator-dot {
+    background: var(--green);
+}
+
+@keyframes sort-pulse {
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* The sort that is running stays fully visible while the other controls are disabled */
+.controls button.running:disabled {
+    opacity: 1;
+}
+
+/* Queue */
+.queue-item {
+    padding: 8px 16px;
+    border: 1px solid rgba(91, 140, 255, 0.8);
+    border-radius: 12px;
+    background: rgba(91, 140, 255, 0.30);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(3, 8, 40, 0.3);
+    animation: popIn 0.2s ease-out;
+}
+
+/* Stack: column-reverse puts the first item at the bottom and the last item (the top) at the top */
+.stack-visualizer {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.stack-item {
+    width: 50%;
+    min-width: 120px;
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 107, 129, 0.75);
+    border-radius: 12px;
+    background: rgba(255, 107, 129, 0.26);
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(3, 8, 40, 0.3);
+    animation: popIn 0.2s ease-out;
+}
+
+.stack-item.is-top {
+    border-color: rgba(255, 209, 102, 0.95);
+    background: rgba(255, 209, 102, 0.28);
+}
+
+.stack-item.pop-out {
+    animation: popOut 0.2s ease-in forwards;
+}
+
+/* Linked list */
+.ll-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: popIn 0.2s ease-out;
+}
+
+.ll-box {
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 170, 71, 0.85);
+    border-radius: 12px;
+    background: rgba(255, 170, 71, 0.28);
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(3, 8, 40, 0.3);
+}
+
+.ll-arrow {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+/* Tree */
+.tree-visualizer {
+    position: relative;
+    min-height: 200px;
+    padding: 20px;
+    overflow: auto;
+    white-space: nowrap;
+}
+
+.tree-nodes-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.tree-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tree-node {
+    position: absolute;      /* left/top are set inline by JS */
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px; /* centers the node on its (x, y) point */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    background: linear-gradient(rgba(168, 85, 247, 0.55), rgba(168, 85, 247, 0.55)), #1b1f55; /* opaque base so edges don't show through */
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+    animation: popIn 0.2s ease-out;
+}
+
+.tree-line,
+.graph-edge-line {
+    stroke: rgba(255, 255, 255, 0.65);
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+}
+
+.traversal-controls {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.traversal-output {
+    margin-top: 10px;
+    font-family: 'Cascadia Mono', Consolas, monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Graph representations (adjacency matrix + list) */
+.graph-reps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.graph-rep {
+    padding: 14px 16px;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    min-width: 0;
+}
+
+.graph-rep h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--green);
+}
+
+.adj-matrix {
+    overflow-x: auto;
+}
+
+.adj-table {
+    border-collapse: separate;
+    border-spacing: 4px;
+    margin: 0 auto;
+    font-family: 'Cascadia Mono', Consolas, monospace;
+    text-align: center;
+}
+
+.adj-table th,
+.adj-table td {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 4px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.adj-table th {
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.adj-table td {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-dim);
+}
+
+.adj-table td.adj-on {
+    background: rgba(126, 224, 106, 0.25);
+    border: 1px solid rgba(126, 224, 106, 0.7);
+    color: var(--text);
+    font-weight: 700;
+}
+
+.adj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Cascadia Mono', Consolas, monospace;
+}
+
+.adj-list-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.adj-list-key {
+    min-width: 1.5em;
+    font-weight: 700;
+    color: var(--amber);
+}
+
+.adj-list-arrow {
+    color: var(--text-dim);
+}
+
+.adj-list-values {
+    overflow-wrap: anywhere;
+}
+
+/* Graph */
+.graph-visualizer {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+}
+
+.graph-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.graph-nodes-container {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;           /* centers the placeholder; nodes are absolutely positioned */
+    align-items: center;
+    justify-content: center;
+}
+
+.graph-node-circle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    background: linear-gradient(rgba(255, 107, 129, 0.55), rgba(255, 107, 129, 0.55)), #1b1f55; /* opaque base so edges don't show through */
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 0 16px rgba(255, 107, 129, 0.5);
+    transform: translate(-50%, -50%);
+    animation: popIn 0.2s ease-out;
+}
+
+/* Animations use the individual `scale`/`translate` properties so they never
+   overwrite the centering `transform` on graph nodes. */
+@keyframes popIn {
+    from { opacity: 0; scale: 0.6; }
+    to   { opacity: 1; scale: 1; }
+}
+
+@keyframes popOut {
+    from { opacity: 1; scale: 1; }
+    to   { opacity: 0; scale: 0.6; translate: 0 -10px; }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; translate: 40px 0; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- Contact ---------- */
+.contact-body {
+    min-height: calc(100vh - 170px);
+    min-height: calc(100dvh - 170px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 0;
+}
+
+.contact-sec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 24px;
+}
+
+.email-sec,
+.fb-sec {
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 15px;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Glass icon badges (drawn as SVG, so they stay crisp and match each other) */
+.icon-badge {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.10));
+    color: var(--text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(3, 8, 40, 0.35);
+}
+
+.icon-badge.facebook {
+    border-color: rgba(91, 140, 255, 0.85);
+    background: linear-gradient(180deg, rgba(91, 140, 255, 0.55), rgba(91, 140, 255, 0.22));
+}
+
+.fb-sec a {
+    display: inline-block; /* transforms need a box; inline links can't scale */
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.fb-sec a:hover {
+    transform: scale(1.1);
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.suggestions {
+    position: relative;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.suggestions input {
+    width: 100%;
+    padding: 14px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.suggestions input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(126, 224, 106, 0.25);
+}
+
+.suggestions label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    padding: 0 5px;
+    border-radius: 6px;
+    color: var(--text-dim);
+    font-size: 16px;
+    pointer-events: none;
+    transition: top 0.25s ease, font-size 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+/* The label floats up as a badge once the field is focused or filled */
+.suggestions input:focus + label,
+.suggestions input:valid + label {
+    top: 0;
+    padding: 2px 8px;
+    background: rgba(14, 22, 70, 0.92);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.suggestion {
+    width: 100%;
+    margin: 0 0 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.suggestion:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(126, 224, 106, 0.25);
+}
+
+.suggestion textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.suggestion textarea::placeholder {
+    color: rgba(244, 247, 255, 0.55);
+}
+
+.contact-sec button {
+    padding: 11px 32px;
+}
+
+/* ---------- Toasts (data page + contact page share one look) ---------- */
+.toast,
+.toast-alert {
+    --accent: 91, 140, 255;   /* info (blue) by default */
+    max-width: min(320px, calc(100vw - 40px));
+    padding: 12px 18px;
+    border: 1px solid rgba(var(--accent), 0.8);
+    border-left-width: 5px;
+    border-radius: 14px;
+    background: rgba(14, 22, 70, 0.66);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: 0 8px 28px rgba(3, 8, 40, 0.5), 0 0 18px rgba(var(--accent), 0.35);
+}
+
+.toast.success,
+.toast-alert.success { --accent: 126, 224, 106; }
+
+.toast.warning,
+.toast-alert.warning { --accent: 255, 209, 102; }
+
+.toast.danger,
+.toast-alert.danger { --accent: 255, 107, 129; }
+
+/* Data structures page: one toast that fades in and out */
+.toast-alert {
+    position: fixed;
+    top: 84px;
+    right: 20px;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-alert.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* Contact page: a stack of toasts */
+#toast-container {
+    position: fixed;
+    top: 84px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+#toast-container .toast {
+    pointer-events: auto;
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 8px 15px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ---------- Touch devices: no sticky hover states ---------- */
+@media (hover: none) {
+    .controls button:hover,
+    .contact-sec button:hover,
+    .cta-btn:hover {
+        transform: none;
+    }
+
+    .fb-sec a:hover {
+        transform: none;
+        text-decoration: none;
+    }
+}
+
+/* ---------- Responsive: tablets and phones ---------- */
+@media (max-width: 720px) {
+    :root {
+        --blur: 12px;   /* lighter blur = smoother scrolling on phones */
+        --radius: 18px;
+    }
+
+    body {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Navigation: brand on top, links in an even grid */
+    nav {
+        position: static;   /* a sticky nav would take a big slice of a phone screen */
+        flex-direction: column;
+        gap: 10px;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 24px;
+        text-align: center;
+    }
+
+    .nav-brand {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        justify-content: center;
+        width: 100%;
+        gap: 6px;
+    }
+
+    nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;           /* comfortable tap target */
+        padding: 6px 12px;
+        font-size: 0.88rem;
+    }
+
+    /* Toasts move to the bottom (above the footer) so they never cover the nav */
+    .toast-alert,
+    #toast-container {
+        top: auto;
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        right: 12px;
+    }
+
+    .toast-alert {
+        max-width: none;
+        transform: translateY(20px);
+    }
+
+    #toast-container .toast {
+        max-width: none;
+    }
+
+    /* Home */
+    .homepage {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 20px;
+        padding: 28px 20px;
+        text-align: center;
+    }
+
+    .homepage img {
+        width: 180px;
+        height: 180px;
+    }
+
+    /* About */
+    .about-container {
+        margin: 8px auto;
+        padding: 12px;
+    }
+
+    .about-card {
+        padding: 18px;
+    }
+
+    /* Data structures */
+    .datas {
+        gap: 18px;
+        margin: 12px auto;
+        padding: 0 12px;
+    }
+
+    .ds-card {
+        padding: 18px 14px;
+    }
+
+    .ds-card > p {
+        font-size: 0.95rem;
+    }
+
+    /* Inputs take a full row; buttons share the remaining rows evenly */
+    .controls {
+        gap: 8px;
+    }
+
+    .controls input,
+    #tree-input,
+    #graph-input {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .controls button {
+        flex: 1 1 auto;
+        min-height: 44px;
+        padding: 9px 12px;
+    }
+
+    .controls.sort-options {
+        gap: 4px 10px;
+    }
+
+    .speed-slider {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .controls.sort-options input[type="range"] {
+        flex: 1 1 auto;
+        height: 40px;                /* easier to grab with a thumb */
+    }
+
+    .sort-options input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+        margin-top: -11px;
+    }
+
+    .sort-options input[type="range"]::-moz-range-thumb {
+        width: 26px;
+        height: 26px;
+    }
+
+    .sort-indicator {
+        display: flex;
+        width: 100%;
+    }
+
+    /* Visualizers: swipe sideways inside the box, never the whole page */
+    .array-visualizer,
+    .queue-visualizer,
+    .ll-visualizer,
+    .tree-visualizer,
+    .adj-matrix {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    .array-cell,
+    .queue-item,
+    .ll-node {
+        flex: none;   /* keep items at full size so they scroll instead of squashing */
+    }
+
+    .stack-item {
+        width: 80%;
+    }
+
+    .tree-visualizer {
+        padding: 12px;
+    }
+
+    .graph-visualizer {
+        height: 300px;
+    }
+
+    .traversal-output {
+        font-size: 1rem;
+    }
+
+    .graph-reps {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact */
+    .contact-body {
+        padding: 8px 12px 0;
+    }
+
+    .contact-sec {
+        margin-top: 12px;
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .icon-badge {
+        width: 44px;
+        height: 44px;
+    }
+
+    .fb-sec a {
+        padding: 10px 6px;   /* bigger tap area for the links */
+    }
+
+    .contact-sec button {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+/* ---------- Responsive: small phones ---------- */
+@media (max-width: 480px) {
+    nav a {
+        padding: 6px 4px;
+        font-size: 0.82rem;
+    }
+
+    .homepage img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .homepage .text h2 {
+        font-size: 1.1rem;
+    }
+
+    .cta-btn {
+        display: block;
+        text-align: center;
+    }
+
+    .ds-card h2 {
+        font-size: 1.2rem;
+    }
+
+    .site-footer {
+        font-size: 0.7rem;
+    }
+
+    .adj-table th,
+    .adj-table td {
+        min-width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+    }
+}
+
+/* ---------- Phones held sideways: save vertical space ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+    body {
+        padding-bottom: 16px;
+    }
+
+    .site-footer {
+        position: static;
+        margin-top: 16px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
