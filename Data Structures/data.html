@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Data Structures | Group 1 Final Project</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="data-body">
+
+    <nav aria-label="Main">
+        <div class="nav-brand">BSCS 2C - Group 1 Final Project</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="data.html" class="active" aria-current="page">Data Structures</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
+
+    <main class="datas">
+
+        <!-- Array Section -->
+        <section class="ds-card array">
+            <h2>Array &amp; Sorting</h2>
+            <p>An orderly list of items stored together in computer memory.</p>
+            <div class="controls">
+                <input type="text" id="array-input" placeholder="Enter number..." inputmode="decimal" aria-label="Array value">
+                <button id="array-add-btn">Add Item</button>
+                <button id="array-remove-btn">Remove Last</button>
+                <button id="bubble-sort-btn">Bubble Sort</button>
+                <button id="quick-sort-btn" class="secondary">Quicksort</button>
+                <button id="array-random-btn" class="secondary">Randomize</button>
+            </div>
+            <div class="controls sort-options">
+                <label for="sort-speed">Sorting speed</label>
+                <div class="speed-slider">
+                    <span class="speed-end" aria-hidden="true">Slow</span>
+                    <input type="range" id="sort-speed" min="1" max="5" step="1" value="3" aria-describedby="sort-speed-label">
+                    <span class="speed-end" aria-hidden="true">Fast</span>
+                </div>
+                <span id="sort-speed-label" class="speed-label">Normal</span>
+            </div>
+            <div id="sort-indicator" class="sort-indicator idle" role="status" aria-live="polite">
+                <span class="sort-indicator-dot" aria-hidden="true"></span>
+                <span class="sort-indicator-name">No sort running</span>
+                <span class="sort-indicator-state">Pick Bubble Sort or Quicksort</span>
+            </div>
+            <div id="array-visualizer" class="array-visualizer">
+                <span class="placeholder-text">Array is empty</span>
+            </div>
+        </section>
+
+        <!-- Queue Section -->
+        <section class="ds-card queue">
+            <h2>Queue</h2>
+            <p>A linear data structure that works like a real-world waiting line, following FIFO (First In, First Out).</p>
+            <div class="controls">
+                <input type="text" id="queue-input" placeholder="Enter value..." aria-label="Queue value">
+                <button id="queue-enqueue-btn">Enqueue</button>
+                <button id="queue-dequeue-btn">Dequeue</button>
+            </div>
+            <div id="queue-status" class="status-message">Queue is ready.</div>
+            <div id="queue-visualizer" class="queue-visualizer">
+                <span class="placeholder-text">Queue is empty</span>
+            </div>
+        </section>
+
+        <!-- Stack Section -->
+        <section class="ds-card stack">
+            <h2>Stack</h2>
+            <p>A linear data structure following LIFO (Last In, First Out)—like a stack of plates.</p>
+            <div class="controls">
+                <input type="text" id="stack-input" placeholder="Enter value..." aria-label="Stack value">
+                <button id="stack-push-btn">Push</button>
+                <button id="stack-peek-btn">Peek</button>
+                <button id="stack-pop-btn">Pop</button>
+            </div>
+            <div id="stack-status" class="status-message">Stack is ready.</div>
+            <div id="stack-visualizer" class="stack-visualizer">
+                <span class="placeholder-text">Stack is empty</span>
+            </div>
+        </section>
+
+        <!-- Linked-List Section -->
+        <section class="ds-card linked-list">
+            <h2>Linked List</h2>
+            <p>A linear data structure where elements (called nodes) are scattered in memory and connected together using pointers (links), rather than being stored side-by-side like an array.</p>
+            <div class="controls">
+                <input type="text" id="ll-input" placeholder="Enter value..." aria-label="Linked list value">
+                <button id="ll-add-head-btn">Add Head</button>
+                <button id="ll-add-tail-btn">Add Tail</button>
+                <button id="ll-remove-head-btn">Remove Head</button>
+            </div>
+            <div id="ll-visualizer" class="ll-visualizer">
+                <span class="placeholder-text">Linked list is empty</span>
+            </div>
+        </section>
+
+        <!-- Binary Search Tree Builder & Traversals -->
+        <section class="ds-card tree">
+            <h2>Binary Search Tree Builder</h2>
+            <p>Enter numbers separated by commas (e.g., <code>10, 5, 15, 3, 7</code>). Each number is inserted using BST rules: smaller values go left, larger values go right, and duplicates are ignored.</p>
+
+            <div class="controls">
+                <input type="text" id="tree-input" placeholder="e.g. 10, 5, 15, 3, 7" aria-label="Tree values">
+                <button id="tree-build-btn">Build Tree</button>
+                <button id="tree-clear-btn" class="secondary">Clear Tree</button>
+            </div>
+
+            <!-- Tree Traversal Controls -->
+            <div class="controls traversal-controls">
+                <button id="traverse-pre-btn" class="secondary">Pre-order</button>
+                <button id="traverse-in-btn" class="secondary">In-order</button>
+                <button id="traverse-post-btn" class="secondary">Post-order</button>
+                <button id="traverse-bfs-btn" class="secondary">BFS (Level-order)</button>
+            </div>
+
+            <div id="traversal-output" class="traversal-output" aria-live="polite">Traversal: —</div>
+
+            <div id="tree-visualizer" class="tree-visualizer">
+                <div id="tree-nodes-container" class="tree-nodes-container">
+                    <span class="placeholder-text">Tree is empty</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relational Graph Section -->
+        <section class="ds-card graph">
+            <h2>Relational Graph Builder</h2>
+            <p>Enter connections as comma-separated pairs (e.g., <code>A-B, B-C, C-A</code>) to instantly generate the network.</p>
+
+            <div class="controls">
+                <input type="text" id="graph-input" placeholder="e.g. A-B, B-C, C-A, A-C" aria-label="Graph connections">
+                <button id="graph-build-btn">Build Graph</button>
+                <button id="graph-clear-btn" class="secondary">Clear Graph</button>
+            </div>
+
+            <!-- Add a standalone node (no edges) -->
+            <div class="controls">
+                <input type="text" id="graph-node-input" placeholder="Single node, e.g. D" aria-label="Standalone node name">
+                <button id="graph-add-node-btn">Add Node</button>
+            </div>
+
+            <div id="graph-visualizer" class="graph-visualizer">
+                <svg id="graph-svg" class="graph-svg"></svg>
+                <div id="graph-nodes-container" class="graph-nodes-container">
+                    <span class="placeholder-text">Graph is empty</span>
+                </div>
+            </div>
+
+            <!-- Graph representations -->
+            <div class="graph-reps">
+                <div class="graph-rep">
+                    <h3>Adjacency Matrix</h3>
+                    <div id="adj-matrix" class="adj-matrix" aria-live="polite">
+                        <span class="placeholder-text">Build a graph to see its matrix</span>
+                    </div>
+                </div>
+                <div class="graph-rep">
+                    <h3>Adjacency List</h3>
+                    <div id="adj-list" class="adj-list" aria-live="polite">
+                        <span class="placeholder-text">Build a graph to see its list</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 PGPC BSCS - 2C Group 1. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast for the Data Structures visualizers (also shows the welcome message) -->
+    <div id="toast-alert" class="toast-alert" role="status" aria-live="polite"></div>
+
+    <script src="jaba.js"></script>
+</body>
+</html>
